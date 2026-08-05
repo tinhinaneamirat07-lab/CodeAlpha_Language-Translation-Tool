@@ -59,17 +59,16 @@ def copy_text():
     window.clipboard_clear()
     window.clipboard_append(translated)
 
-    print("Text copied to clipboard!")
-
 
 # --------------------------------------------------
 # Create Window
 # --------------------------------------------------
 window = tk.Tk()
 
-window.title("AI Language Translator")
+window.title("AI Translator")
 window.geometry(f"{WINDOW_WIDTH}x{WINDOW_HEIGHT}")
 window.configure(bg=BACKGROUND_COLOR)
+window.resizable(False, False)
 
 
 # --------------------------------------------------
@@ -77,63 +76,74 @@ window.configure(bg=BACKGROUND_COLOR)
 # --------------------------------------------------
 title_label = tk.Label(
     window,
-    text="Translate",
+    text="AI Translator",
     font=TITLE_FONT,
     bg=BACKGROUND_COLOR,
     fg=TEXT_COLOR
 )
 
-title_label.pack(pady=15)
+title_label.pack(pady=(20, 15))
 
 
 # --------------------------------------------------
-# Source Language
+# Language Frame
 # --------------------------------------------------
-source_label = tk.Label(
+language_frame = tk.Frame(
     window,
-    text="Source Language",
-    font=LABEL_FONT,
-    bg=BACKGROUND_COLOR,
-    fg=TEXT_COLOR
+    bg=BACKGROUND_COLOR
 )
 
-source_label.pack()
+language_frame.pack(pady=5)
+
+
+# --------------------------------------------------
+# Source
+# --------------------------------------------------
+source_label = tk.Label(
+    language_frame,
+    text="Source",
+    font=LABEL_FONT,
+    bg=BACKGROUND_COLOR,
+    fg=LABEL_COLOR
+)
+
+source_label.grid(row=0, column=0, padx=20)
 
 source_combo = ttk.Combobox(
-    window,
+    language_frame,
     values=list(languages.keys()),
     state="readonly",
-    width=22,
+    width=18,
     font=LABEL_FONT
 )
 
 source_combo.current(0)
-source_combo.pack(pady=5)
+source_combo.grid(row=1, column=0, padx=20)
 
 
 # --------------------------------------------------
-# Target Language
+# Target
 # --------------------------------------------------
 target_label = tk.Label(
-    window,
-    text="Target Language",
+    language_frame,
+    text="Target",
     font=LABEL_FONT,
     bg=BACKGROUND_COLOR,
-    fg=TEXT_COLOR
+    fg=LABEL_COLOR
 )
 
-target_label.pack()
+target_label.grid(row=0, column=1, padx=20)
 
 target_combo = ttk.Combobox(
-    window,
+    language_frame,
     values=list(languages.keys()),
     state="readonly",
-    width=22,
+    width=18,
     font=LABEL_FONT
 )
 
 target_combo.current(1)
-target_combo.pack(pady=5)
+target_combo.grid(row=1, column=1, padx=20)
 
 
 # --------------------------------------------------
@@ -141,17 +151,17 @@ target_combo.pack(pady=5)
 # --------------------------------------------------
 input_label = tk.Label(
     window,
-    text="Enter text to translate:",
+    text="Enter text",
     font=LABEL_FONT,
     bg=BACKGROUND_COLOR,
-    fg=TEXT_COLOR
+    fg=LABEL_COLOR
 )
 
-input_label.pack(pady=(10, 5))
+input_label.pack(pady=(20, 5))
 
 
 # --------------------------------------------------
-# Input Text Box
+# Input Box
 # --------------------------------------------------
 text_input = tk.Text(
     window,
@@ -160,51 +170,63 @@ text_input = tk.Text(
     font=TEXT_FONT,
     bg=WHITE,
     fg=TEXT_COLOR,
-    relief="solid",
-    bd=1
+    relief="flat",
+    bd=0,
+    highlightthickness=1,
+    highlightbackground=BORDER_COLOR,
+    highlightcolor=PRIMARY_COLOR,
+    padx=12,
+    pady=10
 )
 
-text_input.pack(pady=10)
+text_input.pack()
 
 
 # --------------------------------------------------
-# Translate Button
+# Buttons Frame
 # --------------------------------------------------
-translate_button = tk.Button(
+button_frame = tk.Frame(
     window,
+    bg=BACKGROUND_COLOR
+)
+
+button_frame.pack(pady=20)
+
+
+translate_button = tk.Button(
+    button_frame,
     text="Translate",
     command=translate_text,
     font=BUTTON_FONT,
     bg=PRIMARY_COLOR,
     fg=WHITE,
-    activebackground=PRIMARY_COLOR,
+    activebackground=PRIMARY_HOVER,
     activeforeground=WHITE,
     relief="flat",
-    cursor="hand2",
-    padx=20,
-    pady=8
+    bd=0,
+    padx=25,
+    pady=10,
+    cursor="hand2"
 )
 
-translate_button.pack(pady=10)
+translate_button.grid(row=0, column=0, padx=10)
 
 
-# --------------------------------------------------
-# Copy Button
-# --------------------------------------------------
 copy_button = tk.Button(
-    window,
-    text="Copy Translation",
+    button_frame,
+    text="📋 Copy",
     command=copy_text,
     font=BUTTON_FONT,
     bg=SECONDARY_COLOR,
     fg=TEXT_COLOR,
     relief="flat",
-    cursor="hand2",
-    padx=20,
-    pady=8
+    bd=0,
+    padx=25,
+    pady=10,
+    cursor="hand2"
 )
 
-copy_button.pack(pady=5)
+copy_button.grid(row=0, column=1, padx=10)
 
 
 # --------------------------------------------------
@@ -212,17 +234,17 @@ copy_button.pack(pady=5)
 # --------------------------------------------------
 output_label = tk.Label(
     window,
-    text="Translated Text:",
+    text="Translation",
     font=LABEL_FONT,
     bg=BACKGROUND_COLOR,
-    fg=TEXT_COLOR
+    fg=LABEL_COLOR
 )
 
-output_label.pack(pady=(15, 5))
+output_label.pack(pady=(5, 5))
 
 
 # --------------------------------------------------
-# Output Text Box
+# Output Box
 # --------------------------------------------------
 output_text = tk.Text(
     window,
@@ -231,15 +253,20 @@ output_text = tk.Text(
     font=TEXT_FONT,
     bg=WHITE,
     fg=TEXT_COLOR,
-    relief="solid",
-    bd=1,
+    relief="flat",
+    bd=0,
+    highlightthickness=1,
+    highlightbackground=BORDER_COLOR,
+    highlightcolor=PRIMARY_COLOR,
+    padx=12,
+    pady=10,
     state="disabled"
 )
 
-output_text.pack(pady=10)
+output_text.pack()
 
 
 # --------------------------------------------------
-# Run Application
+# Run
 # --------------------------------------------------
 window.mainloop()
